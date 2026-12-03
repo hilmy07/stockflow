@@ -17,6 +17,10 @@ type Container struct {
 	productRepo    *repository.ProductRepository
 	productService *service.ProductService
 	productHandler *handlers.ProductHandler
+
+	orderRepo    *repository.OrderRepository
+	orderService *service.OrderService
+	orderHandler *handlers.OrderHandler
 }
 
 func Connect() (*pgxpool.Pool, error) {
@@ -54,9 +58,16 @@ func (c *Container) init() {
 	c.productRepo = repository.NewProductRepository(c.db)
 	c.productService = service.NewProductService(c.productRepo)
 	c.productHandler = handlers.NewProductHandler(c.productService)
+
+	c.orderRepo = repository.NewOrderRepository(c.db)
+	c.orderService = service.NewOrderService(c.orderRepo)
+	c.orderHandler = handlers.NewOrderHandler(c.orderService)
 }
 
 func (c *Container) ProductHandler() *handlers.ProductHandler {
 	return c.productHandler
 }
 
+func (c *Container) OrderHandler() *handlers.OrderHandler {
+	return c.orderHandler
+}
