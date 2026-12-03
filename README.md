@@ -64,3 +64,54 @@ stockflow/
     │   └── utils/                # Formatting helpers (Rupiah currency, relative time)
     └── package.json
 
+## Prerequisites
+
+Ensure the following tools are installed on your machine:
+* **Go** 1.21 or higher
+* **Node.js** 18+ and **npm**
+* **PostgreSQL** 14+
+
+---
+
+## Getting Started
+
+### 1. Clone the Repository
+```bash
+git clone [https://github.com/hilmy07/stockflow.git](https://github.com/hilmy07/stockflow.git)
+cd stockflow
+```
+
+### 2. Database & Backend Setup
+
+#### 1. Create a new PostgreSQL database (e.g., stockflow) and run the SQL migration files located in backend/migrations/.
+
+#### 2. Navigate to the backend directory and configure your .env file:
+```bash
+cd backend
+```
+#### Example .env configuration:
+```bash
+DATABASE_URL=postgres://postgres:password@localhost:5432/stockflow?sslmode=disable
+PORT=8000
+```
+
+#### 3. Download Go dependencies and start the server:
+```bash
+go mod tidy
+go run cmd/main.go
+```
+
+### 3. Frontend Setup
+
+#### 1. Open a new terminal and navigate to the frontend directory:
+```bash
+cd frontend
+```
+
+##### 2. Install dependencies and start the development server:
+```bash
+npm install
+npm run dev
+```
+#### The frontend application will be accessible at http://localhost:5173.
+
