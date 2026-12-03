@@ -53,7 +53,6 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
   }
 
   if (!response.ok) {
-    // Handle format error spesifik: { error: { code: "INSUFFICIENT_STOCK", sku: "...", available: n } }
     if (body && typeof body.error === "object" && body.error !== null) {
       const errObj = body.error as {
         code?: string;
@@ -71,7 +70,6 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
       );
     }
 
-    // Handle format error umum: { success: false, message: "...", error: "..." }
     const msg =
       (typeof body?.error === "string" && body.error) ||
       (typeof body?.message === "string" && body.message) ||
