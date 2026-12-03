@@ -115,3 +115,24 @@ npm run dev
 ```
 #### The frontend application will be accessible at http://localhost:5173.
 
+## API Endpoints
+
+### Products
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/products` | Retrieve paginated product list (supports `search`, `page`, `limit`) |
+| `POST` | `/api/products` | Create a new product |
+| `PUT` | `/api/products/:id` | Update product details |
+| `DELETE` | `/api/products/:id` | Delete a product (only if it has no stock movement history) |
+| `POST` | `/api/products/:id/adjust` | Adjust stock inbound (`in`) or outbound (`out`) |
+| `GET` | `/api/products/:id/movements` | Retrieve stock movement history for a product |
+
+### Orders
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/orders` | Retrieve sales order list |
+| `GET` | `/api/orders/:id` | Retrieve order details including line items |
+| `POST` | `/api/orders` | Create a new order and automatically deduct product stock |
+| `POST` | `/api/orders/:id/cancel` | Cancel an order and restore product stock |
